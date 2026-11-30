@@ -1,0 +1,176 @@
+:root {
+  --bg: #0d1117;
+  --panel: #161b22;
+  --panel-2: #1c2330;
+  --line: #27303d;
+  --text: #e6edf3;
+  --muted: #8b98a8;
+  --green: #2ee08a;
+  --amber: #f5a524;
+  --red: #ff4d4f;
+  --accent: #4ea8ff;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Inter, system-ui, -apple-system, sans-serif;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+/* ---------------------------------------------------------- top bar */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 16px;
+  padding: 16px 20px; margin-bottom: 18px;
+  background: linear-gradient(135deg, #16351f 0%, var(--panel) 60%);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.brand { display: flex; align-items: center; gap: 14px; }
+.logo {
+  width: 46px; height: 46px; flex: none;
+  display: grid; place-items: center;
+  background: var(--green); color: #07140d;
+  font-weight: 800; font-size: 17px; letter-spacing: .5px;
+  border-radius: 12px;
+}
+.topbar h1 { font-size: 21px; letter-spacing: .3px; }
+.topbar p { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+
+.status-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip {
+  background: var(--panel-2); border: 1px solid var(--line);
+  padding: 6px 12px; border-radius: 999px;
+  font-size: 12px; color: var(--muted); white-space: nowrap;
+}
+.chip.ok    { color: var(--green);  border-color: #1f5c3c; }
+.chip.bad   { color: var(--red);    border-color: #5c2222; }
+
+/* ---------------------------------------------------------- banner */
+.banner {
+  background: linear-gradient(90deg, #5c1f1f, #8a2b2b);
+  border: 1px solid #a33;
+  border-radius: var(--radius);
+  padding: 14px 18px; margin-bottom: 18px;
+  font-size: 15px; letter-spacing: .3px;
+  animation: pulse 1s ease-in-out infinite;
+}
+.banner strong { color: #ffd4d4; letter-spacing: 1px; }
+.banner.hidden { display: none; }
+@keyframes pulse { 0%,100% { opacity: 1 } 50% { opacity: .62 } }
+
+/* ---------------------------------------------------------- layout */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(260px, 1fr);
+  gap: 18px;
+}
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.panel.wide { grid-column: 1 / -1; }
+.panel-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 12px;
+}
+.panel-head h2 {
+  font-size: 13px; text-transform: uppercase;
+  letter-spacing: 1.2px; color: var(--muted); font-weight: 600;
+}
+.side { display: flex; flex-direction: column; gap: 18px; }
+
+/* ---------------------------------------------------------- feed */
+.live-dot {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--red); box-shadow: 0 0 0 4px rgba(255,77,79,.18);
+  animation: pulse 1.4s infinite;
+}
+.feed-wrap {
+  position: relative; background: #000;
+  border-radius: 10px; overflow: hidden; aspect-ratio: 16 / 9;
+}
+#feed { width: 100%; height: 100%; object-fit: contain; display: block; }
+.feed-tags {
+  position: absolute; top: 10px; right: 10px;
+  display: flex; flex-direction: column; gap: 6px; align-items: flex-end;
+}
+.feed-tags span {
+  background: rgba(46,224,138,.9); color: #07140d;
+  font-size: 11.5px; font-weight: 700; letter-spacing: .5px;
+  padding: 4px 10px; border-radius: 6px;
+}
+
+/* ---------------------------------------------------------- buttons */
+.controls { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.btn {
+  background: var(--panel-2); color: var(--text);
+  border: 1px solid var(--line); border-radius: 9px;
+  padding: 9px 16px; font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: .15s;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn-primary { background: var(--green); color: #07140d; border-color: var(--green); }
+.btn-primary:hover { opacity: .88; color: #07140d; }
+.btn-danger { background: var(--red); color: #fff; border-color: var(--red); }
+.btn-danger:hover { opacity: .88; color: #fff; }
+.btn-ghost { color: var(--muted); }
+
+/* ---------------------------------------------------------- stats */
+.stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.stat {
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 14px 10px; text-align: center;
+}
+.stat span { display: block; font-size: 26px; font-weight: 700; color: var(--green); }
+.stat label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
+
+.breakdown { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.breakdown li {
+  display: flex; justify-content: space-between; align-items: center;
+  background: var(--panel-2); border-radius: 8px;
+  padding: 9px 12px; font-size: 13px; text-transform: capitalize;
+}
+.breakdown li b { color: var(--amber); }
+.muted { color: var(--muted); font-size: 13px; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 7px; }
+.tags span {
+  background: var(--panel-2); border: 1px solid var(--line);
+  color: var(--muted); font-size: 11.5px;
+  padding: 5px 11px; border-radius: 999px; text-transform: capitalize;
+}
+
+/* ---------------------------------------------------------- gallery */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 14px;
+}
+.card {
+  background: var(--panel-2); border: 1px solid var(--line);
+  border-radius: 11px; overflow: hidden;
+  animation: rise .35s ease;
+}
+@keyframes rise { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+.card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; background: #000; }
+.card-body { padding: 9px 11px; }
+.card-body h3 {
+  font-size: 13.5px; text-transform: capitalize;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.card-body h3 em { font-style: normal; font-size: 11px; color: var(--green); }
+.card-body time { font-size: 11px; color: var(--muted); display: block; margin-top: 3px; }
+.card-body .fired { font-size: 10.5px; color: var(--amber); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  body { padding: 12px; }
+}

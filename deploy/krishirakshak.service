@@ -1,0 +1,31 @@
+[Unit]
+Description=KrishiRakshak - AI Crop Protection & Animal Intrusion Alert System
+After=network-online.target sound.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=prince
+Group=prince
+WorkingDirectory=/home/prince/Downloads/krishirakshak
+ExecStart=/home/prince/Downloads/krishirakshak/venv/bin/python app.py
+
+# Restart forever, no matter how it died
+Restart=always
+RestartSec=5
+
+# Give the camera and the YOLO model time to load before systemd calls it failed
+TimeoutStartSec=120
+
+# Audio: needed so the deterrent sounds actually play from a background service
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+Environment=PULSE_SERVER=unix:/run/user/1000/pulse/native
+Environment=PYTHONUNBUFFERED=1
+
+# Logs go to journalctl
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=krishirakshak
+
+[Install]
+WantedBy=multi-user.target

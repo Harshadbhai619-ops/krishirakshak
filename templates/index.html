@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KrishiRakshak — Farm Intrusion Monitor</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">KR</span>
+    <div>
+      <h1>KrishiRakshak</h1>
+      <p>AI Crop Protection &amp; Animal Intrusion Alert System</p>
+    </div>
+  </div>
+  <div class="status-chips">
+    <span class="chip" id="chip-cam">Camera —</span>
+    <span class="chip" id="chip-fps">0 FPS</span>
+    <span class="chip" id="chip-mode">—</span>
+  </div>
+</header>
+
+<div id="banner" class="banner hidden">
+  <strong id="banner-animal">ANIMAL</strong> detected in the field — deterrent activated
+</div>
+
+<main class="layout">
+
+  <section class="panel feed-panel">
+    <div class="panel-head">
+      <h2>Live Camera</h2>
+      <span class="live-dot" id="live-dot"></span>
+    </div>
+    <div class="feed-wrap">
+      <img id="feed" src="{{ url_for('video_feed') }}" alt="Live camera feed">
+      <div id="feed-tags" class="feed-tags"></div>
+    </div>
+    <div class="controls">
+      <button id="btn-arm" class="btn btn-primary">Disarm System</button>
+      <button id="btn-alarm" class="btn">Alarm: ON</button>
+      <button id="btn-test" class="btn">Test Siren</button>
+      <button id="btn-stop" class="btn btn-ghost">Stop Sound</button>
+      <button id="btn-clear" class="btn btn-ghost">Clear Log</button>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div class="stat-grid">
+      <div class="stat"><span id="s-today">0</span><label>Today</label></div>
+      <div class="stat"><span id="s-total">0</span><label>Total</label></div>
+      <div class="stat"><span id="s-live">0</span><label>In frame</label></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2>Last 24 hours</h2></div>
+      <ul class="breakdown" id="breakdown"><li class="muted">No intrusions yet</li></ul>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2>Watching for</h2></div>
+      <div class="tags" id="watch-tags"></div>
+    </div>
+  </aside>
+
+  <section class="panel wide">
+    <div class="panel-head"><h2>Detection Log &amp; Captured Evidence</h2></div>
+    <div class="gallery" id="gallery">
+      <p class="muted">Captures will appear here the moment an animal is detected.</p>
+    </div>
+  </section>
+
+</main>
+
+<audio id="beep" preload="auto"
+       src="{{ url_for('static', filename='sounds/siren.wav') }}"></audio>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

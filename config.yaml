@@ -1,0 +1,71 @@
+# KrishiRakshak configuration
+# Edit this file instead of touching the Python code.
+
+camera:
+  # 0 = default laptop webcam. For a phone/IP camera use the RTSP or HTTP URL:
+  # source: "rtsp://admin:pass@192.168.1.64:554/stream1"
+  # source: "http://192.168.1.5:8080/video"
+  source: 0
+  # Lowered for sharing over a tunnel - 1280x720@30 is ~2 MB/s per viewer.
+  width: 640
+  height: 480
+  fps_limit: 10
+  jpeg_quality: 55        # 1-100. Lower = less bandwidth, softer image.
+
+detection:
+  # mode: "coco"      -> fast, uses pretrained classes (dog, cow, horse, sheep, bird, cat, elephant, bear)
+  # mode: "openvocab" -> slower, but you can detect ANY animal by just naming it (monkey, wild boar, goat...)
+  # mode: "custom"    -> your own trained weights (best accuracy, needs a dataset)
+  mode: openvocab
+
+  coco_model: yolo26n.pt
+  openvocab_model: yolov8s-world.pt
+  custom_model: weights/best.pt
+
+  confidence: 0.40
+  # Only these COCO classes count as an intrusion (mode: coco)
+  coco_classes: [bird, cat, dog, horse, sheep, cow, elephant, bear]
+  # Free-text prompts (mode: openvocab) - add/remove anything your farm faces
+  openvocab_classes:
+    - monkey
+    - dog
+    - cow
+    - goat
+    - wild boar
+    - deer
+    - peacock
+    - bird
+    - cat
+  # An animal must be seen in this many consecutive checks before an alert fires.
+  # Raises accuracy, kills false alarms from leaves/shadows.
+  consecutive_frames: 3
+  # Run detection on every Nth frame (2 = every other frame). Higher = faster, less smooth boxes.
+  frame_skip: 2
+
+alert:
+  cooldown_seconds: 15        # don't re-alert for the same animal within this window
+  snapshot_dir: static/captures
+  max_snapshots: 500          # auto-delete oldest beyond this
+
+alarm:
+  enabled: true
+  sounds_dir: static/sounds
+  volume: 0.9
+  duration_seconds: 6
+  # Which sound file to play for which animal. "default" is the fallback.
+  sound_map:
+    monkey: crackers.wav
+    dog: siren.wav
+    cow: horn.wav
+    goat: horn.wav
+    default: siren.wav
+
+server:
+  host: 0.0.0.0
+  port: 5000
+  debug: false
+  # Browser login for the dashboard. REQUIRED before you share a public link.
+  # Leave username blank to turn auth off (local use only).
+  auth:
+    username: farmer
+    password: ChangeThis2026
